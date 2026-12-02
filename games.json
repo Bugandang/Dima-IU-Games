@@ -1,0 +1,56 @@
+[
+  {
+    "name": "10 игр для двоих",
+    "description": "10 игр для двоих",
+    "repository": "https://github.com/Bugandang/10-games-2player",
+    "play": "https://bugandang.github.io/10-games-2player/"
+  },
+  {
+    "name": "3D Стройка",
+    "description": "3D Стройка",
+    "repository": "https://github.com/Bugandang/3d-stroyka",
+    "play": "https://bugandang.github.io/3d-stroyka/"
+  },
+  {
+    "name": "Автомойка",
+    "description": "Автомойка",
+    "repository": "https://github.com/Bugandang/index-111",
+    "play": "https://bugandang.github.io/index-111/"
+  },
+  {
+    "name": "Арена Героев",
+    "description": "Арена Героев",
+    "repository": "https://github.com/Bugandang/arena-geroev",
+    "play": "https://bugandang.github.io/arena-geroev/"
+  },
+  {
+    "name": "АФРИКА — Жизнь в Саванне",
+    "description": "АФРИКА — Жизнь в Саванне",
+    "repository": "https://github.com/Bugandang/index-afrika",
+    "play": "https://bugandang.github.io/index-afrika/"
+  },
+  {
+    "name": "Гонка",
+    "description": "Гонка",
+    "repository": "https://github.com/Bugandang/index-1-public",
+    "play": ""
+  },
+  {
+    "name": "Комната Дверей",
+    "description": "Комната Дверей",
+    "repository": "https://github.com/Bugandang/dver",
+    "play": "https://bugandang.github.io/dver/"
+  },
+  {
+    "name": "Танчики",
+    "description": "Танчики",
+    "repository": "https://github.com/Bugandang/tanks",
+    "play": "https://bugandang.github.io/tanks/"
+  },
+  {
+    "name": "🎂 Украсить Торт",
+    "description": "🎂 Украсить Торт",
+    "repository": "https://github.com/Bugandang/tort",
+    "play": "https://bugandang.github.io/tort/"
+  }
+]
