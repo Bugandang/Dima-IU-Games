@@ -6,16 +6,88 @@
     "play": "https://bugandang.github.io/10-games-2player/"
   },
   {
+    "name": "200 фокусов",
+    "description": "200 фокусов",
+    "repository": "https://github.com/Bugandang/200-fokusov",
+    "play": "https://bugandang.github.io/200-fokusov/"
+  },
+  {
+    "name": "3-Полосная Гонка",
+    "description": "3-Полосная Гонка",
+    "repository": "https://github.com/Bugandang/gonka-3-polosy",
+    "play": "https://bugandang.github.io/gonka-3-polosy/"
+  },
+  {
+    "name": "3D Racing Game",
+    "description": "3D Racing Game",
+    "repository": "https://github.com/Bugandang/racing-3d",
+    "play": "https://bugandang.github.io/racing-3d/"
+  },
+  {
     "name": "3D Стройка",
     "description": "3D Стройка",
     "repository": "https://github.com/Bugandang/3d-stroyka",
     "play": "https://bugandang.github.io/3d-stroyka/"
   },
   {
+    "name": "ABYSS 3D",
+    "description": "ABYSS 3D",
+    "repository": "https://github.com/Bugandang/abyss3d",
+    "play": "https://bugandang.github.io/abyss3d/"
+  },
+  {
+    "name": "Dungeon 3D v9",
+    "description": "Dungeon 3D v9",
+    "repository": "https://github.com/Bugandang/dungeon3d",
+    "play": "https://bugandang.github.io/dungeon3d/"
+  },
+  {
+    "name": "DUNGEON ABYSS",
+    "description": "DUNGEON ABYSS",
+    "repository": "https://github.com/Bugandang/dungeon-abyss",
+    "play": "https://bugandang.github.io/dungeon-abyss/"
+  },
+  {
+    "name": "NEON STRIKE",
+    "description": "NEON STRIKE",
+    "repository": "https://github.com/Bugandang/neon-strike",
+    "play": "https://bugandang.github.io/neon-strike/"
+  },
+  {
+    "name": "NEON TRON — 2 Players",
+    "description": "NEON TRON — 2 Players",
+    "repository": "https://github.com/Bugandang/neon-tron",
+    "play": "https://bugandang.github.io/neon-tron/"
+  },
+  {
+    "name": "NEON VOID",
+    "description": "NEON VOID",
+    "repository": "https://github.com/Bugandang/neon-void",
+    "play": "https://bugandang.github.io/neon-void/"
+  },
+  {
+    "name": "Statue Defense",
+    "description": "Statue Defense",
+    "repository": "https://github.com/Bugandang/statue-defense",
+    "play": "https://bugandang.github.io/statue-defense/"
+  },
+  {
+    "name": "Turbo Rush",
+    "description": "Turbo Rush",
+    "repository": "https://github.com/Bugandang/turbo-rush",
+    "play": "https://bugandang.github.io/turbo-rush/"
+  },
+  {
     "name": "Автомойка",
     "description": "Автомойка",
     "repository": "https://github.com/Bugandang/index-111",
     "play": "https://bugandang.github.io/index-111/"
+  },
+  {
+    "name": "Арена 3×3",
+    "description": "Арена 3×3",
+    "repository": "https://github.com/Bugandang/arena-3x3",
+    "play": "https://bugandang.github.io/arena-3x3/"
   },
   {
     "name": "Арена Героев",
@@ -30,10 +102,46 @@
     "play": "https://bugandang.github.io/index-afrika/"
   },
   {
+    "name": "Баскетбол 3D — Штрафные броски",
+    "description": "Баскетбол 3D — Штрафные броски",
+    "repository": "https://github.com/Bugandang/basketball",
+    "play": "https://bugandang.github.io/basketball/"
+  },
+  {
+    "name": "Битва Стихий",
+    "description": "Битва Стихий",
+    "repository": "https://github.com/Bugandang/bitva-stihiy",
+    "play": "https://bugandang.github.io/bitva-stihiy/"
+  },
+  {
+    "name": "Блокоград",
+    "description": "Блокоград",
+    "repository": "https://github.com/Bugandang/blokograd",
+    "play": "https://bugandang.github.io/blokograd/"
+  },
+  {
     "name": "Гонка",
     "description": "Гонка",
     "repository": "https://github.com/Bugandang/index-1-public",
     "play": ""
+  },
+  {
+    "name": "Желе-Мир",
+    "description": "Желе-Мир",
+    "repository": "https://github.com/Bugandang/zhele-mir",
+    "play": "https://bugandang.github.io/zhele-mir/"
+  },
+  {
+    "name": "Жизнь на Острове",
+    "description": "Жизнь на Острове",
+    "repository": "https://github.com/Bugandang/ostrov",
+    "play": "https://bugandang.github.io/ostrov/"
+  },
+  {
+    "name": "Игра Лабиринт",
+    "description": "Игра Лабиринт",
+    "repository": "https://github.com/Bugandang/labirint",
+    "play": "https://bugandang.github.io/labirint/"
   },
   {
     "name": "Комната Дверей",
@@ -42,15 +150,165 @@
     "play": "https://bugandang.github.io/dver/"
   },
   {
+    "name": "Космический Бой",
+    "description": "Космический Бой",
+    "repository": "https://github.com/Bugandang/kosmicheskiy-boy",
+    "play": "https://bugandang.github.io/kosmicheskiy-boy/"
+  },
+  {
+    "name": "Кубория",
+    "description": "Кубория",
+    "repository": "https://github.com/Bugandang/kuboriya",
+    "play": "https://bugandang.github.io/kuboriya/"
+  },
+  {
+    "name": "Лабиринт — Teachable Machine",
+    "description": "Лабиринт — Teachable Machine",
+    "repository": "https://github.com/Bugandang/labirint-tm",
+    "play": "https://bugandang.github.io/labirint-tm/"
+  },
+  {
+    "name": "Мой Волшебный Сад",
+    "description": "Мой Волшебный Сад",
+    "repository": "https://github.com/Bugandang/sad",
+    "play": "https://bugandang.github.io/sad/"
+  },
+  {
+    "name": "Мотогород",
+    "description": "Мотогород",
+    "repository": "https://github.com/Bugandang/motogorod",
+    "play": "https://bugandang.github.io/motogorod/"
+  },
+  {
+    "name": "Мульт-Код",
+    "description": "Мульт-Код",
+    "repository": "https://github.com/Bugandang/mult-kod",
+    "play": "https://bugandang.github.io/mult-kod/"
+  },
+  {
+    "name": "Мульт-Куклы",
+    "description": "Мульт-Куклы",
+    "repository": "https://github.com/Bugandang/mult-kukly",
+    "play": "https://bugandang.github.io/mult-kukly/"
+  },
+  {
+    "name": "Мульт-Морфинг",
+    "description": "Мульт-Морфинг",
+    "repository": "https://github.com/Bugandang/mult-morfing",
+    "play": "https://bugandang.github.io/mult-morfing/"
+  },
+  {
+    "name": "Мульт-Режиссёр",
+    "description": "Мульт-Режиссёр",
+    "repository": "https://github.com/Bugandang/mult-rezhisser",
+    "play": "https://bugandang.github.io/mult-rezhisser/"
+  },
+  {
+    "name": "Мультипликатор",
+    "description": "Мультипликатор",
+    "repository": "https://github.com/Bugandang/multiplikator",
+    "play": "https://bugandang.github.io/multiplikator/"
+  },
+  {
+    "name": "Небо Омана",
+    "description": "Небо Омана",
+    "repository": "https://github.com/Bugandang/nebo-omana",
+    "play": "https://bugandang.github.io/nebo-omana/"
+  },
+  {
+    "name": "Неоновый Пульсар",
+    "description": "Неоновый Пульсар",
+    "repository": "https://github.com/Bugandang/neonovyy-pulsar",
+    "play": "https://bugandang.github.io/neonovyy-pulsar/"
+  },
+  {
+    "name": "Песочница Стихий",
+    "description": "Песочница Стихий",
+    "repository": "https://github.com/Bugandang/pesochnitsa-stihiy",
+    "play": "https://bugandang.github.io/pesochnitsa-stihiy/"
+  },
+  {
+    "name": "Пиксель-Мульт",
+    "description": "Пиксель-Мульт",
+    "repository": "https://github.com/Bugandang/piksel-mult",
+    "play": "https://bugandang.github.io/piksel-mult/"
+  },
+  {
+    "name": "Пинг-Понг 3D — Вид от первого лица",
+    "description": "Пинг-Понг 3D — Вид от первого лица",
+    "repository": "https://github.com/Bugandang/ping-pong",
+    "play": "https://bugandang.github.io/ping-pong/"
+  },
+  {
+    "name": "Самолётик — Teachable Machine",
+    "description": "Самолётик — Teachable Machine",
+    "repository": "https://github.com/Bugandang/samoletik",
+    "play": "https://bugandang.github.io/samoletik/"
+  },
+  {
+    "name": "Стрельба из лука 3D",
+    "description": "Стрельба из лука 3D",
+    "repository": "https://github.com/Bugandang/archery",
+    "play": "https://bugandang.github.io/archery/"
+  },
+  {
     "name": "Танчики",
     "description": "Танчики",
     "repository": "https://github.com/Bugandang/tanks",
     "play": "https://bugandang.github.io/tanks/"
   },
   {
+    "name": "Трасса 99",
+    "description": "Трасса 99",
+    "repository": "https://github.com/Bugandang/trassa-99",
+    "play": "https://bugandang.github.io/trassa-99/"
+  },
+  {
+    "name": "Уютное Кафе 3D ☕",
+    "description": "Уютное Кафе 3D ☕",
+    "repository": "https://github.com/Bugandang/cafe",
+    "play": "https://bugandang.github.io/cafe/"
+  },
+  {
+    "name": "Фруктовый Салат",
+    "description": "Фруктовый Салат",
+    "repository": "https://github.com/Bugandang/fruktovyy-salat",
+    "play": "https://bugandang.github.io/fruktovyy-salat/"
+  },
+  {
+    "name": "Ход Конём",
+    "description": "Ход Конём",
+    "repository": "https://github.com/Bugandang/hod-konem",
+    "play": "https://bugandang.github.io/hod-konem/"
+  },
+  {
+    "name": "Шариковая Горка",
+    "description": "Шариковая Горка",
+    "repository": "https://github.com/Bugandang/sharikovaya-gorka",
+    "play": "https://bugandang.github.io/sharikovaya-gorka/"
+  },
+  {
+    "name": "Шпионская академия",
+    "description": "Шпионская академия",
+    "repository": "https://github.com/Bugandang/shpionskaya-akademiya",
+    "play": "https://bugandang.github.io/shpionskaya-akademiya/"
+  },
+  {
+    "name": "⚔️ Dungeon Crawler RPG",
+    "description": "⚔️ Dungeon Crawler RPG",
+    "repository": "https://github.com/Bugandang/dungeon",
+    "play": "https://bugandang.github.io/dungeon/"
+  },
+  {
     "name": "🎂 Украсить Торт",
     "description": "🎂 Украсить Торт",
     "repository": "https://github.com/Bugandang/tort",
     "play": "https://bugandang.github.io/tort/"
+  },
+  {
+    "name": "🎂 Украсить Торт 2D",
+    "description": "🎂 Украсить Торт 2D",
+    "repository": "https://github.com/Bugandang/tort2d",
+    "play": "https://bugandang.github.io/tort2d/"
   }
 ]
