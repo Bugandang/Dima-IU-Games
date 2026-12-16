@@ -246,10 +246,22 @@
     "play": "https://bugandang.github.io/samoletik/"
   },
   {
+    "name": "Сияющие узоры",
+    "description": "Сияющие узоры",
+    "repository": "https://github.com/Bugandang/siyayushchie-uzory",
+    "play": "https://bugandang.github.io/siyayushchie-uzory/"
+  },
+  {
     "name": "Стрельба из лука 3D",
     "description": "Стрельба из лука 3D",
     "repository": "https://github.com/Bugandang/archery",
     "play": "https://bugandang.github.io/archery/"
+  },
+  {
+    "name": "Супергерои: 20 миссий",
+    "description": "Супергерои: 20 миссий",
+    "repository": "https://github.com/Bugandang/supergeroi",
+    "play": "https://bugandang.github.io/supergeroi/"
   },
   {
     "name": "Танчики",
