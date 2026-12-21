@@ -14,41 +14,99 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; }
-    main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 64px 0; }
+    main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0 64px; }
     .eyebrow { color: #9b8cff; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; }
     h1 { margin: 10px 0; font-size: clamp(2.4rem, 7vw, 4.5rem); letter-spacing: -.05em; }
     .intro { max-width: 620px; color: #aab4d0; line-height: 1.65; }
-    .toolbar { display: flex; align-items: center; gap: 16px; margin: 32px 0 20px; }
+
+    .toolbar { display: flex; align-items: center; gap: 12px; margin: 28px 0 14px; flex-wrap: wrap; }
     .toolbar input {
-      flex: 1;
-      min-width: 0;
-      padding: 13px 15px;
-      border: 1px solid #293454;
-      border-radius: 12px;
-      background: #111a31;
-      color: inherit;
-      font: inherit;
+      flex: 1; min-width: 200px; padding: 13px 15px;
+      border: 1px solid #293454; border-radius: 12px;
+      background: #111a31; color: inherit; font: inherit;
     }
     #count { color: #aab4d0; white-space: nowrap; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    button {
+      font: inherit; color: inherit; cursor: pointer;
+      border: 1px solid #293454; background: #111a31;
+      border-radius: 10px; padding: 9px 13px;
+    }
+    button:hover { border-color: #6d5dfc; }
+    button.primary { background: #6d5dfc; border-color: #6d5dfc; color: #fff; font-weight: 650; }
+    button.primary:hover { background: #8172ff; }
+    button:disabled { opacity: .5; cursor: default; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filters button { border-radius: 999px; padding: 7px 14px; font-size: .9rem; }
+    .filters button[aria-pressed="true"] { background: #2a2360; border-color: #6d5dfc; }
+
+    .panel {
+      display: none; margin: 0 0 18px; padding: 14px 16px;
+      border: 1px solid #3a2f8a; border-radius: 14px; background: #141033;
+      color: #cfd5ee; line-height: 1.5;
+    }
+    body.editing .panel { display: block; }
+    .panel .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    #saveStatus { color: #aab4d0; font-size: .9rem; }
+    #saveStatus.dirty { color: #ffcf5c; }
+    #saveStatus.ok { color: #7ee2a8; }
+    #saveStatus.err { color: #ff8a8a; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
     .card {
-      display: flex;
-      min-height: 170px;
-      flex-direction: column;
-      padding: 19px;
-      border: 1px solid #25304d;
-      border-radius: 16px;
+      position: relative; display: flex; min-height: 170px; flex-direction: column;
+      padding: 18px; border: 1px solid #25304d; border-radius: 16px;
       background: linear-gradient(145deg, #151e38, #10172b);
     }
-    .card h2 { margin: 0 0 9px; font-size: 1.12rem; }
-    .card p { flex: 1; margin: 0 0 18px; color: #aab4d0; line-height: 1.5; font-size: .92rem; }
+    .card.liked { border-color: #7a3b5e; }
+    .card.st-publish { box-shadow: inset 0 0 0 1px #2f7d57; }
+    .card.st-private { opacity: .78; }
+    .card h2 { margin: 0 36px 8px 0; font-size: 1.08rem; line-height: 1.3; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; min-height: 0; }
+    .badge { font-size: .75rem; padding: 3px 8px; border-radius: 999px; background: #1d2747; color: #c9d1ee; }
+    .badge.publish { background: #163a2a; color: #8ff0bb; }
+    .badge.private { background: #2a2233; color: #d6b8ff; }
+    .links { margin-top: auto; display: flex; gap: 14px; }
     .card a { color: #b6aaff; font-weight: 650; text-decoration: none; }
+    .card a.code { color: #8590b3; font-weight: 500; }
     .card a:hover { color: #ddd6ff; text-decoration: underline; }
+
+    .heart {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px;
+      padding: 0; border-radius: 50%; font-size: 1.1rem; line-height: 1;
+      background: transparent; border-color: transparent;
+    }
+    .heart:hover { background: #1d2747; border-color: transparent; }
+    .card:not(.liked) .heart { filter: grayscale(1); opacity: .45; }
+    body:not(.editing) .card:not(.liked) .heart { display: none; }
+    body:not(.editing) .heart { pointer-events: none; }
+
+    .status-switch { display: none; gap: 6px; margin-top: 12px; }
+    body.editing .status-switch { display: flex; }
+    .status-switch button { flex: 1; padding: 6px 8px; font-size: .82rem; border-radius: 8px; }
+    .status-switch button[aria-pressed="true"].pub { background: #163a2a; border-color: #2f7d57; }
+    .status-switch button[aria-pressed="true"].prv { background: #2a2233; border-color: #6b4f99; }
+
     .status { padding: 28px 0; color: #aab4d0; }
     footer { margin-top: 40px; color: #74809f; font-size: .84rem; }
+
+    dialog {
+      max-width: 520px; border: 1px solid #3a2f8a; border-radius: 16px;
+      background: #121a33; color: #eef2ff; padding: 22px; line-height: 1.55;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, .6); }
+    dialog input {
+      width: 100%; padding: 11px 13px; margin: 8px 0 14px;
+      border: 1px solid #293454; border-radius: 10px; background: #0b1020; color: inherit; font: inherit;
+    }
+    dialog textarea {
+      width: 100%; min-height: 220px; padding: 10px; border-radius: 10px;
+      border: 1px solid #293454; background: #0b1020; color: inherit; font: .85rem/1.5 monospace;
+    }
+    dialog a { color: #b6aaff; }
+    dialog .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
     @media (max-width: 520px) {
       main { padding-top: 40px; }
-      .toolbar { align-items: stretch; flex-direction: column; gap: 10px; }
     }
   </style>
 </head>
@@ -57,30 +115,166 @@
     <span class="eyebrow">Dima · Intelligent University</span>
     <h1>Мои игры</h1>
     <p class="intro">Игры и эксперименты, собранные в одном месте. Список автоматически обновляется из публичных репозиториев GitHub.</p>
+
     <div class="toolbar">
       <input id="search" type="search" placeholder="Найти игру…" aria-label="Найти игру">
       <span id="count" aria-live="polite"></span>
+      <button id="editBtn" type="button">✏️ Выбрать игры</button>
     </div>
+
+    <div class="panel" id="panel">
+      <b>Режим выбора.</b> Ставь ❤️ играм, которые нравятся, и отмечай для каждой:
+      «🌍 Опубликовать» или «🔒 Только GitHub». Отмеченные игры поднимаются наверх.
+      <div class="row">
+        <button id="saveBtn" class="primary" type="button">💾 Сохранить на GitHub</button>
+        <button id="listBtn" type="button">📋 Список для публикации</button>
+        <button id="doneBtn" type="button">Готово</button>
+        <span id="saveStatus"></span>
+      </div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button type="button" data-filter="liked" aria-pressed="false">❤️ Любимые</button>
+      <button type="button" data-filter="publish" aria-pressed="false">🌍 Опубликовать</button>
+      <button type="button" data-filter="private" aria-pressed="false">🔒 Только GitHub</button>
+      <button type="button" data-filter="none" aria-pressed="false">Не решено</button>
+    </div>
+
     <section id="games" class="grid" aria-label="Список игр">
       <p class="status">Загружаю список игр…</p>
     </section>
     <footer>Проекты публикуются на GitHub.</footer>
   </main>
+
+  <dialog id="tokenDialog">
+    <form method="dialog" id="tokenForm">
+      <b>Сохранение на GitHub</b>
+      <p>Чтобы страница могла записать твой выбор в репозиторий, ей нужен ключ доступа GitHub. Это нужно сделать один раз.</p>
+      <ol>
+        <li>Открой <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание ключа на GitHub</a>.</li>
+        <li>Repository access → <b>Only select repositories</b> → <b>Dima-IU-Games</b>.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+        <li>Нажми <b>Generate token</b> и вставь ключ сюда.</li>
+      </ol>
+      <input id="tokenInput" type="password" placeholder="github_pat_…" autocomplete="off">
+      <small>Ключ хранится только в этом браузере.</small>
+      <div class="row" style="flex-direction: row-reverse; justify-content: flex-start;">
+        <button value="ok" class="primary" type="submit">Сохранить</button>
+        <button value="cancel" type="submit">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="listDialog">
+    <b>Игры для публикации</b>
+    <p>Этот список можно скопировать и отправить.</p>
+    <textarea id="listText" readonly></textarea>
+    <div class="row">
+      <button id="copyBtn" type="button" class="primary">Скопировать</button>
+      <button type="button" onclick="this.closest('dialog').close()">Закрыть</button>
+    </div>
+  </dialog>
+
   <script>
+    const OWNER = "Bugandang";
+    const REPO = "Dima-IU-Games";
+    const CHOICES_FILE = "choices.json";
+    const DRAFT_KEY = "dima-iu-games-choices-draft";
+    const TOKEN_KEY = "dima-iu-games-token";
+
     const grid = document.getElementById("games");
     const search = document.getElementById("search");
     const count = document.getElementById("count");
+    const saveStatus = document.getElementById("saveStatus");
     let games = [];
+    let filter = "all";
+    let saved = { liked: [], status: {} };   // то, что лежит на GitHub
+    let choices = { liked: [], status: {} }; // текущий выбор (может быть не сохранён)
+
+    // ── Склонение ──
+    function plural(n, one, few, many) {
+      const n10 = n % 10, n100 = n % 100;
+      if (n10 === 1 && n100 !== 11) return one;
+      if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+      return many;
+    }
+
+    // ── Выбор ──
+    const keyOf = game => game.repository;
+    const isLiked = game => choices.liked.includes(keyOf(game));
+    const statusOf = game => choices.status[keyOf(game)] || "";
+
+    function normalize(data) {
+      return {
+        liked: Array.isArray(data && data.liked) ? data.liked.filter(x => typeof x === "string") : [],
+        status: data && typeof data.status === "object" && data.status ? Object.fromEntries(
+          Object.entries(data.status).filter(([, v]) => v === "publish" || v === "private")
+        ) : {},
+      };
+    }
+    const same = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+    function canonical(c) {
+      return {
+        liked: [...c.liked].sort(),
+        status: Object.fromEntries(Object.entries(c.status).sort(([a], [b]) => a.localeCompare(b))),
+      };
+    }
+
+    function changed() {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(choices));
+      updateSaveStatus();
+      render();
+    }
+
+    function updateSaveStatus(text, cls) {
+      if (text) { saveStatus.textContent = text; saveStatus.className = cls || ""; return; }
+      if (same(choices, saved)) {
+        saveStatus.textContent = "Всё сохранено.";
+        saveStatus.className = "ok";
+      } else {
+        saveStatus.textContent = "Есть несохранённые изменения.";
+        saveStatus.className = "dirty";
+      }
+    }
+
+    function toggleLike(game) {
+      const k = keyOf(game);
+      choices.liked = isLiked(game) ? choices.liked.filter(x => x !== k) : [...choices.liked, k];
+      changed();
+    }
+
+    function setStatus(game, value) {
+      const k = keyOf(game);
+      if (choices.status[k] === value) delete choices.status[k];
+      else choices.status[k] = value;
+      changed();
+    }
+
+    // ── Сортировка: ❤️ → 🌍 → не решено → 🔒, внутри по названию ──
+    function rank(game) {
+      const st = statusOf(game);
+      return (isLiked(game) ? 0 : 10) + (st === "publish" ? 0 : st === "" ? 1 : 2);
+    }
+
+    function matchesFilter(game) {
+      switch (filter) {
+        case "liked": return isLiked(game);
+        case "publish": return statusOf(game) === "publish";
+        case "private": return statusOf(game) === "private";
+        case "none": return statusOf(game) === "";
+        default: return true;
+      }
+    }
 
     function render() {
       const query = search.value.trim().toLocaleLowerCase();
-      const visible = games.filter(game =>
-        `${game.name} ${game.description}`.toLocaleLowerCase().includes(query)
-      );
-      const n = visible.length, n10 = n % 10, n100 = n % 100;
-      const word = n10 === 1 && n100 !== 11 ? "игра"
-        : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? "игры" : "игр";
-      count.textContent = `${n} ${word}`;
+      const visible = games
+        .filter(game => `${game.name} ${game.description}`.toLocaleLowerCase().includes(query))
+        .filter(matchesFilter)
+        .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "ru"));
+
+      count.textContent = `${visible.length} ${plural(visible.length, "игра", "игры", "игр")}`;
       grid.replaceChildren();
 
       if (!visible.length) {
@@ -92,31 +286,201 @@
       }
 
       for (const game of visible) {
+        const st = statusOf(game);
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "card" + (isLiked(game) ? " liked" : "") + (st ? ` st-${st}` : "");
+
+        const heart = document.createElement("button");
+        heart.type = "button";
+        heart.className = "heart";
+        heart.textContent = "❤️";
+        heart.title = isLiked(game) ? "Убрать лайк" : "Поставить лайк";
+        heart.setAttribute("aria-pressed", String(isLiked(game)));
+        heart.addEventListener("click", () => toggleLike(game));
+
         const title = document.createElement("h2");
         title.textContent = game.name;
-        const description = document.createElement("p");
-        description.textContent = game.description || "Игровой проект";
-        const link = document.createElement("a");
-        link.href = game.play || game.repository;
-        link.textContent = game.play ? "Играть →" : "Открыть проект →";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        card.append(title, description, link);
+
+        const badges = document.createElement("div");
+        badges.className = "badges";
+        if (st === "publish") badges.append(badge("🌍 Опубликовать", "publish"));
+        if (st === "private") badges.append(badge("🔒 Только GitHub", "private"));
+
+        const links = document.createElement("div");
+        links.className = "links";
+        const play = document.createElement("a");
+        play.href = game.play || game.repository;
+        play.textContent = game.play ? "Играть →" : "Открыть проект →";
+        play.target = "_blank";
+        play.rel = "noopener noreferrer";
+        links.append(play);
+        if (game.play) {
+          const code = document.createElement("a");
+          code.className = "code";
+          code.href = game.repository;
+          code.textContent = "Код";
+          code.target = "_blank";
+          code.rel = "noopener noreferrer";
+          links.append(code);
+        }
+
+        const sw = document.createElement("div");
+        sw.className = "status-switch";
+        sw.append(
+          switchBtn("🌍 Опубликовать", "pub", st === "publish", () => setStatus(game, "publish")),
+          switchBtn("🔒 Только GitHub", "prv", st === "private", () => setStatus(game, "private")),
+        );
+
+        card.append(heart, title, badges, links, sw);
         grid.append(card);
       }
     }
 
+    function badge(text, cls) {
+      const b = document.createElement("span");
+      b.className = `badge ${cls}`;
+      b.textContent = text;
+      return b;
+    }
+    function switchBtn(text, cls, pressed, onClick) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = cls;
+      b.textContent = text;
+      b.setAttribute("aria-pressed", String(pressed));
+      b.addEventListener("click", onClick);
+      return b;
+    }
+
+    // ── Режим выбора и фильтры ──
+    document.getElementById("editBtn").addEventListener("click", () => {
+      document.body.classList.toggle("editing");
+      updateSaveStatus();
+    });
+    if (location.hash === "#edit") document.body.classList.add("editing");
+    document.getElementById("doneBtn").addEventListener("click", () => document.body.classList.remove("editing"));
+    document.getElementById("filters").addEventListener("click", e => {
+      const b = e.target.closest("button[data-filter]");
+      if (!b) return;
+      filter = b.dataset.filter;
+      for (const x of e.currentTarget.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+      render();
+    });
     search.addEventListener("input", render);
-    fetch("./games.json", { cache: "no-store" })
-      .then(response => {
+
+    // ── Список для публикации ──
+    document.getElementById("listBtn").addEventListener("click", () => {
+      const sorted = [...games].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "ru"));
+      const line = g => `${isLiked(g) ? "❤️ " : ""}${g.name} — ${g.play || g.repository}`;
+      const pub = sorted.filter(g => statusOf(g) === "publish");
+      const prv = sorted.filter(g => statusOf(g) === "private");
+      const text = [
+        `ОПУБЛИКОВАТЬ (${pub.length}):`, ...pub.map(line), "",
+        `ТОЛЬКО НА GITHUB (${prv.length}):`, ...prv.map(line),
+      ].join("\n");
+      document.getElementById("listText").value = text;
+      document.getElementById("listDialog").showModal();
+    });
+    document.getElementById("copyBtn").addEventListener("click", async e => {
+      const ta = document.getElementById("listText");
+      try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand("copy"); }
+      e.target.textContent = "Скопировано ✓";
+      setTimeout(() => { e.target.textContent = "Скопировать"; }, 1500);
+    });
+
+    // ── Сохранение на GitHub ──
+    function askToken() {
+      return new Promise(resolve => {
+        const dlg = document.getElementById("tokenDialog");
+        const input = document.getElementById("tokenInput");
+        input.value = "";
+        dlg.onclose = () => resolve(dlg.returnValue === "ok" && input.value.trim() ? input.value.trim() : null);
+        dlg.showModal();
+      });
+    }
+
+    function toBase64(text) {
+      const bytes = new TextEncoder().encode(text);
+      let bin = "";
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return btoa(bin);
+    }
+
+    async function api(path, token, options = {}) {
+      return fetch(`https://api.github.com/repos/${OWNER}/${REPO}/${path}`, {
+        ...options,
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${token}`,
+          ...(options.headers || {}),
+        },
+      });
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveBtn");
+      let token = localStorage.getItem(TOKEN_KEY);
+      if (!token) {
+        token = await askToken();
+        if (!token) return;
+      }
+      btn.disabled = true;
+      updateSaveStatus("Сохраняю…");
+      try {
+        const current = await api(`contents/${CHOICES_FILE}`, token);
+        if (current.status === 401) throw Object.assign(new Error("bad token"), { badToken: true });
+        const sha = current.ok ? (await current.json()).sha : undefined;
+        const body = JSON.stringify(canonical(choices), null, 2) + "\n";
+        const res = await api(`contents/${CHOICES_FILE}`, token, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: "Update game choices", content: toBase64(body), sha }),
+        });
+        if (res.status === 401 || res.status === 403 || res.status === 404) {
+          throw Object.assign(new Error("bad token"), { badToken: true });
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        localStorage.setItem(TOKEN_KEY, token);
+        saved = normalize(JSON.parse(JSON.stringify(choices)));
+        localStorage.removeItem(DRAFT_KEY);
+        updateSaveStatus("Сохранено на GitHub ✓", "ok");
+      } catch (error) {
+        console.error(error);
+        if (error.badToken) {
+          localStorage.removeItem(TOKEN_KEY);
+          updateSaveStatus("Ключ не подошёл. Нажми «Сохранить» ещё раз и вставь новый ключ.", "err");
+        } else {
+          updateSaveStatus("Не получилось сохранить. Выбор остался в этом браузере, попробуй позже.", "err");
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // ── Загрузка ──
+    async function loadChoices() {
+      try {
+        const res = await fetch(`./${CHOICES_FILE}`, { cache: "no-store" });
+        if (res.ok) saved = normalize(await res.json());
+      } catch (error) {
+        console.warn("No saved choices yet:", error);
+      }
+      const draft = localStorage.getItem(DRAFT_KEY);
+      choices = draft ? normalize(JSON.parse(draft)) : normalize(JSON.parse(JSON.stringify(saved)));
+      if (draft && same(choices, saved)) localStorage.removeItem(DRAFT_KEY);
+    }
+
+    Promise.all([
+      fetch("./games.json", { cache: "no-store" }).then(response => {
         if (!response.ok) throw new Error(`games.json: HTTP ${response.status}`);
         return response.json();
-      })
-      .then(data => {
+      }),
+      loadChoices(),
+    ])
+      .then(([data]) => {
         if (!Array.isArray(data)) throw new Error("games.json must contain a list");
         games = data;
+        updateSaveStatus();
         render();
       })
       .catch(error => {
