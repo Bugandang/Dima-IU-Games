@@ -40,13 +40,17 @@
     .filters button { border-radius: 999px; padding: 7px 14px; font-size: .9rem; }
     .filters button[aria-pressed="true"] { background: #2a2360; border-color: #6d5dfc; }
 
-    .panel {
-      display: none; margin: 0 0 18px; padding: 14px 16px;
-      border: 1px solid #3a2f8a; border-radius: 14px; background: #141033;
-      color: #cfd5ee; line-height: 1.5;
+    .hint { margin: 0 0 16px; color: #8f9abd; font-size: .92rem; }
+    .savebar {
+      position: fixed; left: 50%; bottom: 18px; z-index: 10;
+      transform: translate(-50%, 160%); transition: transform .25s ease;
+      display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: center;
+      width: min(720px, calc(100% - 24px)); padding: 12px 16px;
+      border: 1px solid #6d5dfc; border-radius: 16px; background: #171142f2;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .55);
     }
-    body.editing .panel { display: block; }
-    .panel .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .savebar.show { transform: translate(-50%, 0); }
+    main { padding-bottom: 110px; }
     #saveStatus { color: #aab4d0; font-size: .9rem; }
     #saveStatus.dirty { color: #ffcf5c; }
     #saveStatus.ok { color: #7ee2a8; }
@@ -72,17 +76,17 @@
     .card a:hover { color: #ddd6ff; text-decoration: underline; }
 
     .heart {
-      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px;
-      padding: 0; border-radius: 50%; font-size: 1.1rem; line-height: 1;
-      background: transparent; border-color: transparent;
+      position: absolute; top: 10px; right: 10px; width: 42px; height: 42px;
+      padding: 0; border-radius: 50%; font-size: 1.45rem; line-height: 1;
+      background: #1a2342; border-color: #2c3760;
+      transition: transform .12s ease;
     }
-    .heart:hover { background: #1d2747; border-color: transparent; }
-    .card:not(.liked) .heart { filter: grayscale(1); opacity: .45; }
-    body:not(.editing) .card:not(.liked) .heart { display: none; }
-    body:not(.editing) .heart { pointer-events: none; }
+    .heart:hover { transform: scale(1.12); border-color: #c0517f; }
+    .heart:active { transform: scale(.92); }
+    .card.liked .heart { background: #3a1830; border-color: #c0517f; }
+    .card h2 { margin-right: 48px; }
 
-    .status-switch { display: none; gap: 6px; margin-top: 12px; }
-    body.editing .status-switch { display: flex; }
+    .status-switch { display: flex; gap: 6px; margin-top: 12px; }
     .status-switch button { flex: 1; padding: 6px 8px; font-size: .82rem; border-radius: 8px; }
     .status-switch button[aria-pressed="true"].pub { background: #163a2a; border-color: #2f7d57; }
     .status-switch button[aria-pressed="true"].prv { background: #2a2233; border-color: #6b4f99; }
@@ -119,19 +123,9 @@
     <div class="toolbar">
       <input id="search" type="search" placeholder="Найти игру…" aria-label="Найти игру">
       <span id="count" aria-live="polite"></span>
-      <button id="editBtn" type="button">✏️ Выбрать игры</button>
+      <button id="listBtn" type="button">📋 Список для публикации</button>
     </div>
-
-    <div class="panel" id="panel">
-      <b>Режим выбора.</b> Ставь ❤️ играм, которые нравятся, и отмечай для каждой:
-      «🌍 Опубликовать» или «🔒 Только GitHub». Отмеченные игры поднимаются наверх.
-      <div class="row">
-        <button id="saveBtn" class="primary" type="button">💾 Сохранить на GitHub</button>
-        <button id="listBtn" type="button">📋 Список для публикации</button>
-        <button id="doneBtn" type="button">Готово</button>
-        <span id="saveStatus"></span>
-      </div>
-    </div>
+    <p class="hint">Нажми 🤍, чтобы поставить лайк. Под каждой игрой выбери: 🌍 опубликовать или 🔒 оставить только на GitHub. Отмеченные игры поднимаются наверх.</p>
 
     <div class="filters" id="filters">
       <button type="button" data-filter="all" aria-pressed="true">Все</button>
@@ -146,6 +140,11 @@
     </section>
     <footer>Проекты публикуются на GitHub.</footer>
   </main>
+
+  <div class="savebar" id="savebar">
+    <span id="saveStatus"></span>
+    <button id="saveBtn" class="primary" type="button">💾 Сохранить на GitHub</button>
+  </div>
 
   <dialog id="tokenDialog">
     <form method="dialog" id="tokenForm">
@@ -227,15 +226,21 @@
       render();
     }
 
+    const savebar = document.getElementById("savebar");
+    let hideTimer = null;
     function updateSaveStatus(text, cls) {
-      if (text) { saveStatus.textContent = text; saveStatus.className = cls || ""; return; }
-      if (same(choices, saved)) {
-        saveStatus.textContent = "Всё сохранено.";
-        saveStatus.className = "ok";
-      } else {
-        saveStatus.textContent = "Есть несохранённые изменения.";
+      clearTimeout(hideTimer);
+      const dirty = !same(choices, saved);
+      if (text) {
+        saveStatus.textContent = text;
+        saveStatus.className = cls || "";
+      } else if (dirty) {
+        saveStatus.textContent = "Есть несохранённые изменения";
         saveStatus.className = "dirty";
       }
+      savebar.classList.toggle("show", dirty || Boolean(text));
+      document.getElementById("saveBtn").hidden = !dirty && cls === "ok";
+      if (!dirty && cls === "ok") hideTimer = setTimeout(() => savebar.classList.remove("show"), 2500);
     }
 
     function toggleLike(game) {
@@ -293,7 +298,7 @@
         const heart = document.createElement("button");
         heart.type = "button";
         heart.className = "heart";
-        heart.textContent = "❤️";
+        heart.textContent = isLiked(game) ? "❤️" : "🤍";
         heart.title = isLiked(game) ? "Убрать лайк" : "Поставить лайк";
         heart.setAttribute("aria-pressed", String(isLiked(game)));
         heart.addEventListener("click", () => toggleLike(game));
@@ -353,12 +358,6 @@
     }
 
     // ── Режим выбора и фильтры ──
-    document.getElementById("editBtn").addEventListener("click", () => {
-      document.body.classList.toggle("editing");
-      updateSaveStatus();
-    });
-    if (location.hash === "#edit") document.body.classList.add("editing");
-    document.getElementById("doneBtn").addEventListener("click", () => document.body.classList.remove("editing"));
     document.getElementById("filters").addEventListener("click", e => {
       const b = e.target.closest("button[data-filter]");
       if (!b) return;
