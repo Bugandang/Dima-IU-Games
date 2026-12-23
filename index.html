@@ -144,6 +144,7 @@
   <div class="savebar" id="savebar">
     <span id="saveStatus"></span>
     <button id="saveBtn" class="primary" type="button">💾 Сохранить на GitHub</button>
+    <button id="copyChoicesBtn" type="button" hidden>📋 Скопировать выбор</button>
   </div>
 
   <dialog id="tokenDialog">
@@ -416,6 +417,21 @@
       });
     }
 
+    function fail(message) { return Object.assign(new Error(message), { userMessage: message, badToken: true }); }
+
+    async function checkToken(token) {
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`, {
+        headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) throw fail("Ключ неправильный или просрочен. Скопируй его целиком: он начинается с github_pat_ или ghp_.");
+      if (res.status === 404) throw fail("У ключа нет доступа к репозиторию Dima-IU-Games. При создании ключа выбери Only select repositories → Dima-IU-Games.");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const repo = await res.json();
+      if (repo.permissions && repo.permissions.push === false) {
+        throw fail("У ключа нет права записи. В Permissions поставь Contents → Read and write.");
+      }
+    }
+
     document.getElementById("saveBtn").addEventListener("click", async () => {
       const btn = document.getElementById("saveBtn");
       let token = localStorage.getItem(TOKEN_KEY);
@@ -423,11 +439,13 @@
         token = await askToken();
         if (!token) return;
       }
+      token = token.replace(/[\s"'«»]/g, "");
       btn.disabled = true;
+      copyChoicesBtn.hidden = true;
       updateSaveStatus("Сохраняю…");
       try {
+        await checkToken(token);
         const current = await api(`contents/${CHOICES_FILE}`, token);
-        if (current.status === 401) throw Object.assign(new Error("bad token"), { badToken: true });
         const sha = current.ok ? (await current.json()).sha : undefined;
         const body = JSON.stringify(canonical(choices), null, 2) + "\n";
         const res = await api(`contents/${CHOICES_FILE}`, token, {
@@ -435,9 +453,8 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message: "Update game choices", content: toBase64(body), sha }),
         });
-        if (res.status === 401 || res.status === 403 || res.status === 404) {
-          throw Object.assign(new Error("bad token"), { badToken: true });
-        }
+        if (res.status === 401) throw fail("Ключ неправильный или просрочен.");
+        if (res.status === 403 || res.status === 404) throw fail("У ключа нет права записи. В Permissions поставь Contents → Read and write.");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         localStorage.setItem(TOKEN_KEY, token);
         saved = normalize(JSON.parse(JSON.stringify(choices)));
@@ -445,15 +462,19 @@
         updateSaveStatus("Сохранено на GitHub ✓", "ok");
       } catch (error) {
         console.error(error);
-        if (error.badToken) {
-          localStorage.removeItem(TOKEN_KEY);
-          updateSaveStatus("Ключ не подошёл. Нажми «Сохранить» ещё раз и вставь новый ключ.", "err");
-        } else {
-          updateSaveStatus("Не получилось сохранить. Выбор остался в этом браузере, попробуй позже.", "err");
-        }
+        if (error.badToken) localStorage.removeItem(TOKEN_KEY);
+        updateSaveStatus((error.userMessage || "Не получилось сохранить, попробуй позже.") + " Твой выбор не пропал.", "err");
+        copyChoicesBtn.hidden = false;
       } finally {
         btn.disabled = false;
       }
+    });
+
+    const copyChoicesBtn = document.getElementById("copyChoicesBtn");
+    copyChoicesBtn.addEventListener("click", async () => {
+      const text = JSON.stringify(canonical(choices));
+      try { await navigator.clipboard.writeText(text); } catch { prompt("Скопируй этот текст:", text); }
+      copyChoicesBtn.textContent = "Скопировано ✓ Отправь это Claude";
     });
 
     // ── Загрузка ──
