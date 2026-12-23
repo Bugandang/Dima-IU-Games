@@ -1,4 +1,16 @@
 {
-  "liked": [],
-  "status": {}
+  "liked": [
+    "https://github.com/Bugandang/kosmicheskiy-boy",
+    "https://github.com/Bugandang/supergeroi"
+  ],
+  "status": {
+    "https://github.com/Bugandang/dungeon3d": "publish",
+    "https://github.com/Bugandang/kosmicheskiy-boy": "publish",
+    "https://github.com/Bugandang/nebo-omana": "publish",
+    "https://github.com/Bugandang/neon-strike": "publish",
+    "https://github.com/Bugandang/pesochnitsa-stihiy": "publish",
+    "https://github.com/Bugandang/sharikovaya-gorka": "publish",
+    "https://github.com/Bugandang/supergeroi": "publish",
+    "https://github.com/Bugandang/trassa-99": "publish"
+  }
 }
